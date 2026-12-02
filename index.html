@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StructArt | Dense-to-Structural Representation and Learning for Physical Articulation Inference</title>
+  <link rel="stylesheet" href="media/project.css">
+  <script defer src="media/viewer/scene.min.js"></script>
+  <script defer src="media/gaussians/models.js"></script>
+  <script defer src="media/viewer/splats.js"></script>
+  <script defer src="media/story/chapters.js"></script>
+</head>
+<body class="structart">
+  <nav aria-label="Project sections"><div class="wrap">
+    <a class="project-home" href="#top">StructArt</a>
+    <div class="links"><a href="#demo">Video</a><a href="#abstract">Abstract</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#objects">Gallery</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+  </div></nav>
+  <header class="hero wrap" id="top">
+    <h1><span class="project-name">StructArt</span><span class="paper-title">Dense-to-Structural Representation and Learning for Physical Articulation Inference</span></h1>
+    <div class="authors"><span>Haiyan Sun<sup>1*</sup></span><span>Dan Wang<sup>2*</sup></span><span>Xinrui Cui<sup>1</sup></span></div>
+    <p class="affiliation"><sup>1</sup> University of North Texas &nbsp; <sup>2</sup> University of Arizona<br><span>* Equal contribution.</span></p>
+    <div class="project-resources">
+      <span class="resource-pill"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg> arXiv</span>
+      <span class="resource-pill"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg> Code</span>
+    </div>
+  </header>
+  <main>
+    <section id="demo" aria-label="Project video">
+      <video controls playsinline preload="metadata" poster="media/videos/project-poster.jpg" aria-label="StructArt project video" src="media/videos/StructArt_Demo.mp4"></video>
+    </section>
+    <section class="band wrap" id="abstract"><div class="reading">
+      <h2>Abstract</h2><p>Articulated object reconstruction recovers part geometry and the kinematic structure governing motion from multi-view observations. Although 3D Gaussian Splatting reconstructs high fidelity geometry, its independently optimized, nonuniform primitives lack stable cross-state identities, whereas an entire rigid part follows a single motion governed by only a few parameters. We present StructArt, a dense-to-structural framework for physical articulation inference from two-state multi-view RGB-D observations. StructArt decouples dense Gaussian reconstruction from compact structural motion reasoning: principal-structure matching establishes cross-state pseudo-correspondences, while competing rigid and translation-only hypotheses determine whether rotational freedom is physically necessary. Type-specific cues then initialize explicit joint models: a line-like low-motion support near the part-base boundary initializes the revolute axis point and direction, whereas consensus cross-state displacement initializes the prismatic translation direction and magnitude. These parameters are further refined through bidirectional Gaussian and rendering consistency with geometry fixed. Across four benchmarks, StructArt substantially improves movable-part geometry and articulation estimation in large-scale and multi-part settings, and achieves 98.95% joint-type prediction accuracy on Articulate-100.</p>
+    </div></section>
+    <section class="band wrap research-section" id="motivation" aria-labelledby="motivation-title">
+      <header class="section-intro">
+        <h2 id="motivation-title">Motivation</h2>
+      </header>
+      <div class="motivation-cards">
+        <article class="motivation-card" aria-labelledby="poses-evidence-title">
+          <h3 id="poses-evidence-title">Gaussian centers do not correspond across poses</h3>
+          <figure id="poses-evidence">
+            <div class="evidence-labels" aria-hidden="true"></div>
+            <div class="evidence-stage"><video aria-label="Cabinet door correspondence across poses. Each step is highlighted in sequence." controls loop muted playsinline width="1104" height="536" poster="media/story/matching-overview.webp" preload="metadata"><source src="media/story/matching-overview.mp4" type="video/mp4"><source src="media/story/matching-overview.webm" type="video/webm"></video></div>
+            <figcaption><span>Cross-state matching</span></figcaption>
+          </figure>
+          <p class="challenge-pair"><span><b>Challenge</b> The Gaussian centers in the two independently reconstructed states have no one-to-one correspondence. Simple nearest-neighbor matching therefore struggles to establish cross-state correspondences.</span><span><b>StructArt</b> We use Structure-Aware Cross-State Correspondence to align each part’s principal axes across the two states and match its Gaussian centers in the shared frame.</span></p>
+        </article>
+        <article class="motivation-card" aria-labelledby="hinge-evidence-title">
+          <h3 id="hinge-evidence-title">Warm-up can misclassify the joint type</h3>
+          <figure id="hinge-evidence">
+            <div class="evidence-labels"><span>ArtGS</span><span>StructArt</span></div>
+            <div class="evidence-stage"><video aria-label="Synchronized eyeglass arm reconstructions" controls loop muted playsinline poster="media/story/deck-glasses-motion.webp" preload="none" src="media/story/deck-glasses-motion.mp4"></video></div>
+            <figcaption><span>Eyeglass arms</span></figcaption>
+          </figure>
+          <p class="challenge-pair"><span><b>Challenge</b> Existing warm-up training strategies can predict the wrong joint type.</span><span><b>StructArt</b> We use Joint Type Prediction via Competing Hypotheses to compare a translation-only fit with a rigid fit that allows rotation. We select a revolute joint if rotation reduces the alignment error by a sufficient margin. Otherwise, we select a prismatic joint.</span></p>
+          <a class="support-figure" href="media/story/motion-fits.webp"><img alt="Orange shows the translation fit and pink the rigid fit. The sliding example is above the hinged example." loading="lazy" src="media/story/motion-fits.webp"></a>
+        </article>
+        <article class="motivation-card" aria-labelledby="cabinet-evidence-title">
+          <h3 id="cabinet-evidence-title">Geometry and part labels can hide joint errors</h3>
+          <figure id="cabinet-evidence">
+            <div class="evidence-labels"><span>ArtGS</span><span>StructArt</span></div>
+            <div class="evidence-stage"><video aria-label="Synchronized cabinet door reconstructions" controls loop muted playsinline poster="media/story/deck-cabinet-motion.webp" preload="none" src="media/story/deck-cabinet-motion.mp4"></video></div>
+            <figcaption><span>Cabinet doors</span></figcaption>
+          </figure>
+          <p class="challenge-pair"><span><b>Challenge</b> When geometry, part assignments and joint parameters are optimized together, errors can compensate and trap the fit in a poor local optimum. A cabinet door can warp to fit a misplaced hinge.</span><span><b>StructArt</b> Initialize an explicit hinge or slide from the two poses. Freeze the Gaussian geometry and part assignments, then refine only the joint parameters using Gaussian and RGB-D rendering consistency in both directions.</span></p>
+          <a class="support-figure" href="media/story/joint-initialization.webp"><img alt="Top row: shared displacements initialize the slide. Bottom row: low-motion boundary points locate the hinge axis before angle fitting." loading="lazy" src="media/story/joint-initialization.webp"></a>
+        </article>
+      </div>
+    </section>
+    <section class="band wrap research-section" id="method" aria-labelledby="method-title">
+      <header class="section-intro">
+        <p class="section-name">Method</p>
+        <h2 id="method-title">StructArt <em>framework</em></h2>
+      </header>
+      <div class="pipeline">
+        <figure class="pipeline-figure">
+          <div class="pipeline-map">
+            <img src="media/story/pipeline-slide.webp" width="2716" height="1312" alt="StructArt pipeline from the presentation. Geometry and correspondence are on the left, competing hypotheses and explicit joints on the upper right, and bidirectional refinement on the lower right.">
+            <div data-pipeline-controls hidden>
+              <button type="button" class="pipeline-region region-a" aria-controls="pipeline-a" aria-label="(a) Part-aware Gaussian geometry"></button>
+              <button type="button" class="pipeline-region region-b" aria-controls="pipeline-b" aria-label="(b) Structure-aware cross-state correspondence"></button>
+              <button type="button" class="pipeline-region region-c" aria-controls="pipeline-c" aria-label="(c) Joint type prediction via competing hypotheses"></button>
+              <button type="button" class="pipeline-region region-d" aria-controls="pipeline-d" aria-label="(d) Explicit articulation modeling"></button>
+              <button type="button" class="pipeline-region region-e" aria-controls="pipeline-e" aria-label="(e) Bidirectional consistency optimization"></button>
+            </div>
+          </div>
+          <figcaption><span>Hover or tap a module to explore its example.</span><a href="media/story/pipeline-slide.webp">Full-size figure ↗</a></figcaption>
+        </figure>
+        <div class="pipeline-tabs" role="group" aria-label="Framework modules" data-pipeline-controls hidden>
+          <button type="button" aria-controls="pipeline-a"><span>(a)</span> Geometry</button>
+          <button type="button" aria-controls="pipeline-b"><span>(b)</span> Correspondence</button>
+          <button type="button" aria-controls="pipeline-c"><span>(c)</span> Joint type</button>
+          <button type="button" aria-controls="pipeline-d"><span>(d)</span> Joint model</button>
+          <button type="button" aria-controls="pipeline-e"><span>(e)</span> Refinement</button>
+        </div>
+        <article class="pipeline-case" id="pipeline-a">
+          <div class="pipeline-copy"><h3><span>(a)</span> Part-aware Gaussian geometry</h3><p>StructArt reconstructs the cabinet independently in each pose using multi-view RGB-D images and part masks. It then freezes both Gaussian reconstructions, preserving the shape and membership of each part.</p></div>
+          <a href="media/story/pipeline-geometry.webp" class="pipeline-example"><img src="media/story/pipeline-geometry.webp" loading="lazy" alt="Two views of the cabinet above their color-coded part reconstructions."></a>
+        </article>
+        <article class="pipeline-case" id="pipeline-b">
+          <div class="pipeline-copy"><h3><span>(b)</span> Structure-aware cross-state correspondence</h3><p>The same cabinet door has different Gaussian samples in its two poses. StructArt aligns the principal axes of the door in both poses, then pairs nearby samples in the shared frame.</p></div>
+          <a href="media/story/deck-part-matching.webp" class="pipeline-example"><img src="media/story/deck-part-matching.webp" loading="lazy" alt="The door’s principal axes, the aligned coordinate frames, and the resulting point matches."></a>
+        </article>
+        <article class="pipeline-case" id="pipeline-c">
+          <div class="pipeline-copy"><h3><span>(c)</span> Joint type prediction via competing hypotheses</h3><p>StructArt fits both a translation and a rigid motion. Translation explains the sliding drawer in the top row. For the hinged door below, allowing rotation reduces the alignment error enough to select a revolute joint.</p></div>
+          <a href="media/story/motion-fits.webp" class="pipeline-example"><img src="media/story/motion-fits.webp" loading="lazy" alt="Orange translation and pink rigid fits for a sliding drawer and a hinged door."></a>
+        </article>
+        <article class="pipeline-case" id="pipeline-d">
+          <div class="pipeline-copy"><h3><span>(d)</span> Explicit articulation modeling</h3><p>For a slide, the common displacement gives its direction and travel. For a hinge, low-motion points near the part–base boundary locate the axis, and aligning the part across poses gives the initial angle.</p></div>
+          <a href="media/story/joint-initialization.webp" class="pipeline-example"><img src="media/story/joint-initialization.webp" loading="lazy" alt="Shared displacements initialize the drawer slide. Low-motion boundary points initialize the door hinge."></a>
+        </article>
+        <article class="pipeline-case" id="pipeline-e">
+          <div class="pipeline-copy"><h3><span>(e)</span> Bidirectional consistency optimization</h3><p>StructArt refines only the joint parameters. It checks Gaussian geometry and features in both directions and compares rendered RGB-D views with the observations. The animation shows the cabinet moving under the refined joints.</p></div>
+          <video controls playsinline muted loop preload="none" poster="media/story/pipeline-cabinet.webp" src="media/story/pipeline-cabinet.mp4" aria-label="Animated cabinet reconstruction driven by the refined joint parameters."></video>
+        </article>
+      </div>
+    </section>
+    <section class="band wrap" id="objects">
+      <h2>Gallery</h2>
+
+      <div class="categories" role="group" aria-label="Object categories">
+          <button type="button" data-object="Laptop_10108" data-preview="media/gaussians/previews/Laptop_10108.webp" data-label="Laptop 10108 · Articulate-100" aria-pressed="true" aria-controls="reconstruction">Laptop</button>
+          <button type="button" data-object="Box_102379" data-preview="media/gaussians/previews/Box_102379.webp" data-label="Box 102379 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Box</button>
+          <button type="button" data-object="Eyeglasses_101293" data-preview="media/gaussians/previews/Eyeglasses_101293.webp" data-label="Eyeglasses 101293 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Eyeglasses</button>
+          <button type="button" data-object="Faucet_2083" data-preview="media/gaussians/previews/Faucet_2083.webp" data-label="Faucet 2083 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Faucet</button>
+          <button type="button" data-object="Foldingchair_100523" data-preview="media/gaussians/previews/Foldingchair_100523.webp" data-label="Folding chair 100523 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Folding chair</button>
+          <button type="button" data-object="oven_101908" data-preview="media/gaussians/previews/oven_101908.webp" data-label="Oven 101908 · ArtGS-Multi" aria-pressed="false" aria-controls="reconstruction">Oven</button>
+          <button type="button" data-object="Pen_101787" data-preview="media/gaussians/previews/Pen_101787.webp" data-label="Pen 101787 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Pen</button>
+          <button type="button" data-object="Pliers_100180" data-preview="media/gaussians/previews/Pliers_100180.webp" data-label="Pliers 100180 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Pliers</button>
+          <button type="button" data-object="fridge_10905" data-preview="media/gaussians/previews/fridge_10905.webp" data-label="Refrigerator 10905 · PARIS" aria-pressed="false" aria-controls="reconstruction">Refrigerator</button>
+          <button type="button" data-object="scissor_11100" data-preview="media/gaussians/previews/scissor_11100.webp" data-label="Scissors 11100 · PARIS" aria-pressed="false" aria-controls="reconstruction">Scissors</button>
+          <button type="button" data-object="stapler_103111" data-preview="media/gaussians/previews/stapler_103111.webp" data-label="Stapler 103111 · PARIS" aria-pressed="false" aria-controls="reconstruction">Stapler</button>
+          <button type="button" data-object="StorageFurniture_46145" data-preview="media/gaussians/previews/StorageFurniture_46145.webp" data-label="Storage cabinet 46145 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Storage cabinet</button>
+          <button type="button" data-object="Suitcase_100248" data-preview="media/gaussians/previews/Suitcase_100248.webp" data-label="Suitcase 100248 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Suitcase</button>
+          <button type="button" data-object="Table_23782" data-preview="media/gaussians/previews/Table_23782.webp" data-label="Table 23782 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Table</button>
+          <button type="button" data-object="Toilet_102621" data-preview="media/gaussians/previews/Toilet_102621.webp" data-label="Toilet 102621 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Toilet</button>
+          <button type="button" data-object="TrashCan_102257" data-preview="media/gaussians/previews/TrashCan_102257.webp" data-label="Trash can 102257 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Trash can</button>
+          <button type="button" data-object="USB_100109" data-preview="media/gaussians/previews/USB_100109.webp" data-label="USB drive 100109 · PARIS" aria-pressed="false" aria-controls="reconstruction">USB drive</button>
+          <button type="button" data-object="blade_103706" data-preview="media/gaussians/previews/blade_103706.webp" data-label="Utility knife 103706 · PARIS" aria-pressed="false" aria-controls="reconstruction">Utility knife</button>
+          <button type="button" data-object="washer_103776" data-preview="media/gaussians/previews/washer_103776.webp" data-label="Washing machine 103776 · PARIS" aria-pressed="false" aria-controls="reconstruction">Washing machine</button>
+          <button type="button" data-object="Window_103311" data-preview="media/gaussians/previews/Window_103311.webp" data-label="Window 103311 · Articulate-100" aria-pressed="false" aria-controls="reconstruction">Window</button>
+      </div>
+      <div class="viewer" id="reconstruction">
+        <p class="selection">Laptop 10108 · Articulate-100</p>
+        <div class="joint-view">
+          <details class="joint-panel" hidden>
+            <summary>Joint poses</summary>
+            <div class="joint-rows"></div>
+          </details>
+          <div class="stage"><img class="object-preview" src="media/gaussians/previews/Laptop_10108.webp" alt="Laptop reconstruction" decoding="async"><canvas aria-label="Interactive articulated Gaussian reconstruction"></canvas><span role="status"></span></div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play" aria-pressed="false" disabled>Play motion</button>
+          <button type="button" class="reset" disabled>Reset view</button>
+        </div>
+      </div>
+      <p class="tips"><span><b>Orbit</b> — left drag or one finger</span><span><b>Pan</b> — right drag, Shift + drag or two fingers</span><span><b>Zoom</b> — scroll or pinch</span></p>
+    </section>
+    <div class="band wrap" id="results">
+      <h2>Baseline comparison</h2>
+      <section class="benchmark" id="benchmark" aria-labelledby="benchmark-title">
+        <div class="benchmark-heading"><h3 id="benchmark-title">Articulate-100</h3></div>
+
+        <div class="chart-group"><h4>Articulation</h4><div class="chart-grid">
+          <figure class="error-chart"><figcaption>Axis angle<span class="chart-unit">Degrees</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:84.6687%"></span></span>19.55</dd></div>
+            <div class="chart-row"><dt>GaussianArt</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:30.9658%"></span></span>7.15</dd></div>
+            <div class="chart-row"><dt>REArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>23.09</dd></div>
+            <div class="chart-row ours"><dt>StructArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:15.2447%"></span></span>3.52</dd></div>
+          </dl></figure>
+          <figure class="error-chart"><figcaption>Axis position<span class="chart-unit">Normalized axis distance ×10</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:96.7456%"></span></span>3.27</dd></div>
+            <div class="chart-row"><dt>GaussianArt</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:24.8521%"></span></span>0.84</dd></div>
+            <div class="chart-row"><dt>REArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>3.38</dd></div>
+            <div class="chart-row ours"><dt>StructArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:11.5385%"></span></span>0.39</dd></div>
+          </dl></figure>
+          <figure class="error-chart"><figcaption>Part motion<span class="chart-unit">Degrees (rotation) / meters (translation)</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:86.6667%"></span></span>33.02</dd></div>
+            <div class="chart-row"><dt>GaussianArt</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:42.2047%"></span></span>16.08</dd></div>
+            <div class="chart-row"><dt>REArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>38.10</dd></div>
+            <div class="chart-row ours"><dt>StructArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:19.7375%"></span></span>7.52</dd></div>
+          </dl></figure>
+        </div></div>
+        <div class="chart-group"><h4>Geometry</h4><div class="chart-grid">
+          <figure class="error-chart"><figcaption>Static parts<span class="chart-unit">Chamfer distance ×1000 · CD-s</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:97.2118%"></span></span>41.49</dd></div>
+            <div class="chart-row"><dt>GaussianArt</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:3.1865%"></span></span>1.36</dd></div>
+            <div class="chart-row"><dt>REArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>42.68</dd></div>
+            <div class="chart-row ours"><dt>StructArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:2.6710%"></span></span>1.14</dd></div>
+          </dl></figure>
+          <figure class="error-chart"><figcaption>Moving parts<span class="chart-unit">Chamfer distance ×1000 · CD-m</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>93.34</dd></div>
+            <div class="chart-row"><dt>GaussianArt</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:6.8031%"></span></span>6.35</dd></div>
+            <div class="chart-row"><dt>REArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:97.7716%"></span></span>91.26</dd></div>
+            <div class="chart-row ours"><dt>StructArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:3.8783%"></span></span>3.62</dd></div>
+          </dl></figure>
+          <figure class="error-chart"><figcaption>Whole object<span class="chart-unit">Chamfer distance ×1000 · CD-w</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:88.3053%"></span></span>21.52</dd></div>
+            <div class="chart-row"><dt>GaussianArt</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:8.6582%"></span></span>2.11</dd></div>
+            <div class="chart-row"><dt>REArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>24.37</dd></div>
+            <div class="chart-row ours"><dt>StructArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:5.8268%"></span></span>1.42</dd></div>
+          </dl></figure>
+        </div></div>
+
+      </section>
+    </div>
+    <section class="band wrap citation" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+      <figure><figcaption>BibTeX</figcaption>
+        <pre><code>@article{sun2026structart,
+  title   = {StructArt: Dense-to-Structural Representation and Learning for Physical Articulation Inference},
+  author  = {Sun, Haiyan and Wang, Dan and Cui, Xinrui},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
